@@ -1,0 +1,75 @@
+---
+import Page from '../layouts/Page.astro';
+import { path } from '../lib/site';
+const githubPath = 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z';
+const projects = [
+  {
+    name: 'Grain',
+    description: 'A custom digital camera inspired by vintage photography.',
+    details: 'An ongoing project to build a digital camera from scratch using a Raspberry Pi Zero 2 W. I am developing an image processing pipeline that emulates the characteristics of film, instant photography, and early digital cameras, while also designing the physical controls and enclosure.',
+    url: 'https://github.com/davidchen20/grain',
+  },
+  {
+    name: 'Digital Photo Frame',
+    description: 'A cloud-connected digital photo frame powered by an ESP32.',
+    details: 'I built a digital picture frame using an ESP32-S3, with FreeRTOS-based firmware, cloud photo synchronization, and local SD card storage. The frame can operate offline and fetch new photos from the cloud when connected to Wi-Fi.',
+    url: 'https://github.com/davidchen20/photo-frame',
+  },
+  {
+    name: 'CPU Ray Tracer',
+    description: 'A multithreaded ray tracer written in C++.',
+    details: 'An exploration of computer graphics and performance optimization. I implemented a CPU ray tracer and experimented with bounding volume hierarchies (BVHs) and multithreading to reduce rendering time.',
+    url: 'https://github.com/davidchen20/cpu-raytracer',
+  },
+  {
+    name: 'Chameleon',
+    description: 'A tool for automatically tailoring résumés to job descriptions.',
+    details: 'Chameleon uses semantic embeddings and keyword matching to rank résumé content against a job description. A greedy selection algorithm chooses relevant experiences within a fixed space budget and generates a tailored LaTeX résumé without inventing new accomplishments.',
+    url: 'https://github.com/davidchen20/chameleon',
+  },
+  {
+    name: 'Path Planning Simulator',
+    description: 'An interactive simulator for spline-based path planning.',
+    details: 'A C++ visualization tool built with SFML to explore trajectory generation using Catmull–Rom splines and cubic Bézier curves. Users can manipulate waypoints and observe how different interpolation methods affect the resulting path.',
+    url: 'https://github.com/davidchen20/path-planning-sim',
+  },
+  {
+    name: 'Reinforcement Learning for Robotic Arm Control',
+    description: 'DDPG-based reinforcement learning for controlling a double-jointed robotic arm.',
+    details: 'An experiment in applying Deep Deterministic Policy Gradient (DDPG) to continuous robotic control. I developed a simulation of a two-joint robotic arm and explored how a reinforcement learning agent could learn to coordinate joint movements and reach target positions.',
+    url: 'https://github.com/davidchen20/double-jointed-arm-sim',
+  },
+];
+---
+<Page title="Projects">
+  <h1>Projects</h1>
+  <ul class="entries">
+    {projects.map(project => (
+      <li class="project">
+        <details>
+          <summary>
+            <span class="title">{project.name}</span>
+            <span class="description">{project.description}</span>
+          </summary>
+          <p>{project.details}</p>
+        </details>
+        {project.url && <a class="repository" href={project.url} aria-label={project.name + ' on GitHub'} title="View on GitHub">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={githubPath}/></svg>
+        </a>}
+      </li>
+    ))}
+  </ul>
+</Page>
+
+<style>
+  .project { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+  summary { cursor: pointer; }
+  summary::marker { color: var(--muted); font-size: .8em; }
+  .title { font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+  summary:hover .title { text-decoration: underline; text-underline-offset: 4px; }
+  .description { display: block; color: var(--muted); }
+  details p { margin-top: 14px; color: var(--ink); }
+  .repository { display: grid; width: 40px; height: 40px; place-items: center; color: var(--muted); }
+  .repository:hover { color: var(--ink); }
+  .repository svg { width: 20px; }
+</style>

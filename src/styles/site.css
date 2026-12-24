@@ -1,0 +1,40 @@
+* { box-sizing: border-box; }
+:root { color-scheme: light; --paper:#faf9f6; --ink:#222220; --muted:#666560; --rule:#d9d8d2; }
+:root[data-theme="dark"] { color-scheme:dark; --paper:#202733; --ink:#edf0f5; --muted:#b0bac9; --rule:#424d5d; }
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) { color-scheme:dark; --paper:#202733; --ink:#edf0f5; --muted:#b0bac9; --rule:#424d5d; }
+}
+body { width:min(690px,calc(100% - 48px)); margin:auto; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; background:var(--paper); color:var(--ink); font:17px/1.7 system-ui,sans-serif; }
+header,nav,footer,.socials,.post-row { display:flex; align-items:center; }
+header,footer,.post-row { justify-content:space-between; gap:16px; }
+header { padding:32px 0; flex-wrap:wrap; }
+.name { font-weight:650; letter-spacing:-.035em; font-size:19px; }
+nav { gap:20px; }
+nav,footer,time { font-size:14px; color:var(--muted); }
+a { color:inherit; text-decoration-thickness:1px; text-underline-offset:4px; }
+header a,footer a { text-decoration:none; }
+a:hover,nav a[aria-current] { color:var(--ink); text-decoration:underline; }
+:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+button { display:grid; place-items:center; padding:6px; color:var(--ink); border:0; background:none; cursor:pointer; }
+button svg { width:20px; fill:none; stroke:currentColor; stroke-width:1.5; }
+main { flex:1; padding:clamp(60px,10vh,115px) 0 80px; }
+h1 { font-size:clamp(36px,5vw,48px); line-height:1.12; font-weight:570; letter-spacing:-.055em; margin:0 0 30px; }
+h2 { font-size:22px; line-height:1.4; letter-spacing:-.03em; }
+.intro { max-width:595px; font-size:clamp(18px,2.2vw,21px); letter-spacing:-.018em; line-height:1.65; }
+.intro p { margin:0 0 16px; }
+.socials,.entries { padding:0; list-style:none; }
+.socials { gap:18px; color:var(--muted); margin:28px 0 0; }
+.socials svg { width:20px; vertical-align:middle; }
+.entries li { padding:16px 0; border-bottom:1px solid var(--rule); }
+.entries h2,.entries p { margin:0; }
+.entries p { color:var(--muted); margin-top:6px; }
+.post-row { flex-wrap:wrap; gap:4px 20px; }
+article h1 { margin-top:12px; }
+article h2 { margin-top:2em; }
+article img { max-width:100%; height:auto; }
+article pre { overflow-x:auto; padding:16px; font-size:.88em; }
+article math[display="block"] { margin:1.5em 0; }
+footer { border-top:1px solid var(--rule); padding:22px 0 30px; }
+.sr,.skip:not(:focus) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.skip:focus { position:absolute; background:var(--paper); }
+@media(max-width:430px) { body { width:calc(100% - 36px); } nav { gap:12px; } header { gap:8px; } }

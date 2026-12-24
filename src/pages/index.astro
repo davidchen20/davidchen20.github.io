@@ -1,16 +1,10 @@
 ---
+import Page from '../layouts/Page.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Page title="About">
+<h1>Hi, I’m David.</h1>
+<div class="intro"><p>I’m a computer science undergraduate at the University of Michigan.</p>
+<p>I'm interested in computer systems and high-performance software. Outside of school, I enjoy building things at the intersection of hardware and software.</p></div>
+<SocialLinks/>
+</Page>

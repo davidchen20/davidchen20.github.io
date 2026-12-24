@@ -1,0 +1,44 @@
+---
+import '../styles/site.css';
+import { path } from '../lib/site';
+const { title, section = title } = Astro.props;
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>{title} · David Chen</title>
+<link rel="alternate" type="application/rss+xml" title="David Chen’s writing" href={path('rss.xml')}/>
+<script is:inline>
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+  } catch {}
+</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="name" href={path()}>David Chen</a>
+<nav aria-label="Main navigation">
+{['About','Projects','Writing'].map(label => <a aria-current={section === label ? (title === label ? 'page' : 'location') : undefined} href={path(label === 'About' ? '' : label.toLowerCase() + '/')}>{label}</a>)}
+<button type="button" id="theme" aria-label="Toggle color theme" title="Toggle color theme">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+</nav></header>
+<main id="main"><slot/></main>
+<footer><span>© {new Date().getUTCFullYear()} David Chen</span><a href={path('rss.xml')}>RSS</a></footer>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+  function isDark() {
+    return getComputedStyle(document.documentElement).colorScheme === 'dark';
+  }
+  function updateLabel() {
+    toggle.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  toggle.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    updateLabel();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateLabel);
+  updateLabel();
+</script>
+</body></html>

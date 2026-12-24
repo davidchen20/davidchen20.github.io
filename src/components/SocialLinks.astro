@@ -1,0 +1,12 @@
+---
+import { socials } from '../lib/site';
+const paths = [
+'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z',
+'M3 8h4v13H3zm2-6a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 5 2zm4 6h4v1.8c.8-1.4 2-2.1 3.7-2.1 3.7 0 4.3 2.5 4.3 5.6V21h-4v-7c0-1.6-.1-3-1.9-3-1.9 0-2.1 1.5-2.1 3v7H9z',
+];
+---
+<ul class="socials" aria-label="Contact">{socials.map(({name,url}, i) => {
+  const Tag = url ? 'a' : 'span';
+  const label = url ? name : name + ' (details forthcoming)';
+  return <li><Tag href={url || undefined} title={label}><svg viewBox="0 0 24 24" aria-hidden="true">{i < 2 ? <path d={paths[i]} fill="currentColor"/> : <g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></g>}</svg><span class="sr">{label}</span></Tag></li>;
+})}</ul>
